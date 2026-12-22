@@ -1,0 +1,179 @@
+{
+  "url": "http://127.0.0.1:4173",
+  "checks": {
+    "initial": {
+      "title": "Discourse Sidebar Feed Panel — 把侧边栏变成信息流",
+      "h1": "Discourse 侧边栏，变成真正能刷的信息流",
+      "activeSite": "linuxdo",
+      "native": "assets/screenshots/linuxdo-native.webp",
+      "feed": "assets/screenshots/linuxdo-feed.webp",
+      "sections": [
+        "showcase",
+        "install",
+        "features",
+        "tech",
+        "api",
+        "performance",
+        "boundaries"
+      ],
+      "heroImageLoaded": true
+    },
+    "images": [
+      {
+        "src": "assets/screenshots/linuxdo-feed.webp",
+        "alt": "ok",
+        "loaded": true
+      },
+      {
+        "src": "assets/screenshots/linuxdo-feed.webp",
+        "alt": "decorative",
+        "loaded": true
+      },
+      {
+        "src": "assets/screenshots/meta-feed.webp",
+        "alt": "decorative",
+        "loaded": true
+      },
+      {
+        "src": "assets/screenshots/openai-feed.webp",
+        "alt": "decorative",
+        "loaded": true
+      },
+      {
+        "src": "assets/screenshots/chrultrabook-feed.webp",
+        "alt": "decorative",
+        "loaded": true
+      },
+      {
+        "src": "assets/screenshots/linuxdo-native.webp",
+        "alt": "ok",
+        "loaded": true
+      },
+      {
+        "src": "assets/screenshots/linuxdo-feed.webp",
+        "alt": "ok",
+        "loaded": true
+      },
+      {
+        "src": "assets/screenshots/linuxdo-native.webp",
+        "alt": "ok",
+        "loaded": true
+      },
+      {
+        "src": "assets/screenshots/linuxdo-feed.webp",
+        "alt": "ok",
+        "loaded": true
+      }
+    ],
+    "overflowDesktop": {
+      "scrollWidth": 1430,
+      "innerWidth": 1440,
+      "overflow": false
+    },
+    "scrollHeight": 8557,
+    "tocSpy": "#performance",
+    "tabs": {
+      "active": "meta",
+      "native": "assets/screenshots/meta-native.webp",
+      "feed": "assets/screenshots/meta-feed.webp",
+      "labelledby": "tab-meta",
+      "selectedTabIndex": 0
+    },
+    "tabKeyboard": "openai",
+    "dialog": {
+      "open": true,
+      "title": "OpenAI Community",
+      "count": "3 / 4",
+      "focusInside": true,
+      "bodyLocked": true
+    },
+    "dialogNext": "Chrultrabook",
+    "dialogClosedByEscape": true,
+    "focusReturned": "open-lightbox",
+    "copy": {
+      "clipboard": "https://github.com/YsLtr/discourse-sidebar-feed-panel/releases/latest/download/discourse-sidebar-feed-panel.user.js",
+      "toast": "已复制到剪贴板",
+      "toastShown": true
+    },
+    "mobile": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "overflow": false,
+      "siteNavDisplay": "none",
+      "mobileMenuDisplay": "block",
+      "headerInstall": {
+        "width": 70.015625,
+        "height": 44
+      },
+      "menuSummary": {
+        "width": 44,
+        "height": 44
+      },
+      "primaryHeroButton": {
+        "width": 179.5,
+        "height": 48
+      },
+      "pairColumns": "321px",
+      "dialogPairColumns": "minmax(0px, 1fr)",
+      "scrollHeight": 15528
+    },
+    "mobileMenu": true,
+    "mobileMenuClosed": true,
+    "layout1024": {
+      "scrollWidth": 1014,
+      "innerWidth": 1024,
+      "overflow": false,
+      "siteNavDisplay": "flex",
+      "mobileMenuDisplay": "none",
+      "tocDisplay": "none"
+    },
+    "layout768": {
+      "scrollWidth": 758,
+      "innerWidth": 768,
+      "overflow": false,
+      "siteNavDisplay": "none",
+      "mobileMenuDisplay": "block",
+      "tocDisplay": "none"
+    },
+    "layout320": {
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "overflow": false,
+      "siteNavDisplay": "none",
+      "mobileMenuDisplay": "block",
+      "tocDisplay": "none"
+    }
+  },
+  "axe": {
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": [
+          {
+            "target": [
+              ".hero-badge"
+            ],
+            "html": "<span class=\"hero-badge\">侧边栏 · 信息流面板</span>"
+          },
+          {
+            "target": [
+              "a[data-zoom=\"native\"] > .zoom-hint[aria-hidden=\"true\"]"
+            ],
+            "html": "<span class=\"zoom-hint\" aria-hidden=\"true\"><svg class=\"icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"11\" cy=\"11\" r=\"7\"></circle><path d=\""
+          },
+          {
+            "target": [
+              "a[data-zoom=\"feed\"] > .zoom-hint[aria-hidden=\"true\"]"
+            ],
+            "html": "<span class=\"zoom-hint\" aria-hidden=\"true\"><svg class=\"icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"11\" cy=\"11\" r=\"7\"></circle><path d=\""
+          }
+        ]
+      }
+    ],
+    "passes": 31
+  },
+  "consoleErrors": []
+}

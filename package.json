@@ -1,0 +1,16 @@
+{
+  "name": "discourse-sidebar-feed-panel-presentation",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Showcase and technical presentation page for Discourse Sidebar Feed Panel.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "screenshots": "node scripts/capture-screenshots.mjs",
+    "audit": "node scripts/audit.mjs"
+  }
+}

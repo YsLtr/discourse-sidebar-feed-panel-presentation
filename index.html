@@ -1,0 +1,726 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Discourse Sidebar Feed Panel — 把侧边栏变成信息流</title>
+  <meta name="description" content="Discourse Sidebar Feed Panel：把 Discourse 原生侧边栏变成可排序、可筛选、可稍后再读的话题信息流。真实站点对比、三个渠道一键安装，以及完整的功能实现与性能说明。">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0e0e1b">
+  <meta property="og:title" content="Discourse Sidebar Feed Panel">
+  <meta property="og:description" content="把 Discourse 原生侧边栏变成真正能刷的信息流。">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="main.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="Discourse Sidebar Feed Panel 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
+            <rect x="3" y="3" width="7" height="18" rx="1.5" fill="currentColor" opacity=".55"/>
+            <rect x="13" y="3" width="8" height="18" rx="1.5" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Sidebar Feed</span>
+          <span class="brand-sub">for Discourse</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="主导航">
+        <a href="#showcase">真实效果</a>
+        <a href="#install">安装</a>
+        <a href="#features">功能</a>
+        <a href="#tech">技术内幕</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-github" href="https://github.com/YsLtr/discourse-sidebar-feed-panel" target="_blank" rel="noopener noreferrer" aria-label="在 GitHub 查看源码">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.2 18.3 4.5 18.3 4.5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A12 12 0 0 0 12 .3Z"/></svg>
+        </a>
+        <a class="btn btn-primary btn-sm header-install" href="#install">安装脚本</a>
+        <details class="mobile-menu">
+          <summary aria-label="页面目录">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </summary>
+          <nav aria-label="移动端目录">
+            <a href="#showcase">真实站点对比</a>
+            <a href="#install">一键安装</a>
+            <a href="#features">功能全览</a>
+            <a href="#tech">技术内幕</a>
+            <a href="#api">API 调用</a>
+            <a href="#performance">性能调优</a>
+            <a href="#boundaries">边界与未决</a>
+            <a href="https://github.com/YsLtr/discourse-sidebar-feed-panel" target="_blank" rel="noopener noreferrer">GitHub 仓库 <span aria-hidden="true">↗</span></a>
+          </nav>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-shell">
+    <aside class="toc" aria-label="本页目录">
+      <div class="toc-inner">
+        <p class="toc-title">本页内容</p>
+        <nav class="toc-nav">
+          <a class="toc-link" href="#showcase">真实站点对比</a>
+          <a class="toc-link" href="#install">一键安装</a>
+          <a class="toc-link" href="#features">功能全览</a>
+          <a class="toc-link" href="#tech">技术内幕</a>
+          <a class="toc-link toc-sub" href="#api">API 调用</a>
+          <a class="toc-link toc-sub" href="#performance">性能调优</a>
+          <a class="toc-link toc-sub" href="#boundaries">边界与未决</a>
+        </nav>
+        <div class="toc-card">
+          <p class="toc-card-title">当前版本</p>
+          <p class="toc-version">3.4.10</p>
+          <p class="toc-card-note">4 个内置站点<br>3 个安装渠道</p>
+          <a class="btn btn-primary btn-sm btn-block" href="#install">安装脚本</a>
+          <a class="toc-repo" href="https://github.com/YsLtr/discourse-sidebar-feed-panel" target="_blank" rel="noopener noreferrer">GitHub 仓库 <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </aside>
+
+    <main id="main" class="content" tabindex="-1">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>3.4.10 · 为 Discourse 打造的用户脚本</p>
+          <h1 id="hero-title">Discourse 侧边栏，<br><span class="hero-highlight">变成真正能刷的信息流</span></h1>
+          <p class="lede">在原生侧边栏里直接切换排序、分类、已读状态与新活动。滚动位置不丢、稍后再读可拖拽、异常话题有迹可查；安装后刷新页面，点 Logo 旁的双栏按钮即可使用。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="#install">
+              一键安装脚本
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>
+            </a>
+            <a class="btn btn-ghost btn-lg" href="#showcase">先看真实效果</a>
+          </div>
+          <ul class="hero-facts" aria-label="项目要点">
+            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>4 个内置站点</li>
+            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>纯前端用户脚本</li>
+            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>MIT 许可</li>
+            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>不改站点后端</li>
+          </ul>
+        </div>
+
+        <figure class="hero-visual">
+          <div class="browser-frame">
+            <div class="browser-bar" aria-hidden="true">
+              <span class="browser-dots"><i></i><i></i><i></i></span>
+              <span class="browser-address">linux.do</span>
+              <span class="browser-tab-title">LINUX DO</span>
+            </div>
+            <img src="assets/screenshots/linuxdo-feed.webp" width="1440" height="900" alt="LINUX DO 首页，Discourse 深色主题；左侧原生侧边栏已被 Sidebar Feed Panel 替换为可排序的话题信息流。" loading="eager" fetchpriority="high">
+            <span class="hero-badge">侧边栏 · 信息流面板</span>
+          </div>
+          <figcaption>真实站点截图 · LINUX DO · 2026-12-22</figcaption>
+        </figure>
+      </section>
+
+      <section id="showcase" class="section" aria-labelledby="showcase-title">
+        <header class="section-head">
+          <p class="section-kicker">01 / 真实站效果</p>
+          <h2 id="showcase-title">四个站点，原生与信息流并排看</h2>
+          <p class="section-lede">不是设计稿，也不是合成图。左边是 Discourse 自带的侧边栏，右边是安装脚本后的同一个页面。切换站点，或点图片放大。</p>
+        </header>
+
+        <div class="site-tabs" role="tablist" aria-label="选择要对比的站点">
+          <button class="site-tab" type="button" role="tab" id="tab-linuxdo" aria-selected="true" aria-controls="showcase-panel" tabindex="0" data-site="linuxdo">
+            <img src="assets/screenshots/linuxdo-feed.webp" width="1440" height="900" alt="" loading="lazy">
+            <span class="site-tab-name">LINUX DO</span>
+            <span class="site-tab-url">linux.do</span>
+          </button>
+          <button class="site-tab" type="button" role="tab" id="tab-meta" aria-selected="false" aria-controls="showcase-panel" tabindex="-1" data-site="meta">
+            <img src="assets/screenshots/meta-feed.webp" width="1440" height="900" alt="" loading="lazy">
+            <span class="site-tab-name">Discourse Meta</span>
+            <span class="site-tab-url">meta.discourse.org</span>
+          </button>
+          <button class="site-tab" type="button" role="tab" id="tab-openai" aria-selected="false" aria-controls="showcase-panel" tabindex="-1" data-site="openai">
+            <img src="assets/screenshots/openai-feed.webp" width="1440" height="900" alt="" loading="lazy">
+            <span class="site-tab-name">OpenAI Community</span>
+            <span class="site-tab-url">community.openai.com</span>
+          </button>
+          <button class="site-tab" type="button" role="tab" id="tab-chrultrabook" aria-selected="false" aria-controls="showcase-panel" tabindex="-1" data-site="chrultrabook">
+            <img src="assets/screenshots/chrultrabook-feed.webp" width="1440" height="900" alt="" loading="lazy">
+            <span class="site-tab-name">Chrultrabook</span>
+            <span class="site-tab-url">forum.chrultrabook.com</span>
+          </button>
+        </div>
+
+        <div id="showcase-panel" class="comparison-panel" role="tabpanel" aria-labelledby="tab-linuxdo">
+          <div class="pair">
+            <figure class="shot">
+              <figcaption><span class="pill pill-native">原生侧边栏</span><span class="shot-note">Discourse 默认导航</span></figcaption>
+              <a class="zoom-trigger" data-zoom="native" href="assets/screenshots/linuxdo-native.webp" aria-label="放大查看 LINUX DO 原生侧边栏截图">
+                <img id="shot-native" src="assets/screenshots/linuxdo-native.webp" width="1440" height="900" alt="LINUX DO 主题页，Discourse 自带的原生侧边栏。" loading="lazy">
+                <span class="zoom-hint" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M8 11h6M11 8v6"/></svg>点击放大</span>
+              </a>
+            </figure>
+            <figure class="shot">
+              <figcaption><span class="pill pill-feed">信息流面板</span><span class="shot-note">安装脚本后</span></figcaption>
+              <a class="zoom-trigger" data-zoom="feed" href="assets/screenshots/linuxdo-feed.webp" aria-label="放大查看 LINUX DO 信息流面板截图">
+                <img id="shot-feed" src="assets/screenshots/linuxdo-feed.webp" width="1440" height="900" alt="LINUX DO 主题页，左侧显示可排序、可筛选的信息流面板。" loading="lazy">
+                <span class="zoom-hint" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M8 11h6M11 8v6"/></svg>点击放大</span>
+              </a>
+            </figure>
+          </div>
+          <div class="comparison-foot">
+            <p id="site-note" aria-live="polite">LINUX DO：原生话题导航换成按最新活动排序的信息流，当前话题的阅读位置保持不变。</p>
+            <button id="open-lightbox" class="btn btn-ghost btn-sm" type="button">放大查看</button>
+          </div>
+        </div>
+        <p class="provenance">截图时间 2026-12-22，视口 1440 × 900，深色主题；站点内容与主题会随时间变化。截图均来自真实页面，Linux DO 为登录态实拍。</p>
+      </section>
+
+      <section id="install" class="section" aria-labelledby="install-title">
+        <header class="section-head">
+          <p class="section-kicker">02 / 安装</p>
+          <h2 id="install-title">选一个渠道，一键安装</h2>
+          <p class="section-lede">先装用户脚本管理器，再点按钮。安装链接直达 <code>.user.js</code>，由管理器接管并弹出安装确认。</p>
+        </header>
+
+        <ol class="install-steps">
+          <li class="install-step">
+            <span class="step-number" aria-hidden="true">1</span>
+            <div>
+              <h3>装一个用户脚本管理器</h3>
+              <p>三选一即可；已经装了就跳到下一步。</p>
+              <div class="manager-links">
+                <a href="https://www.tampermonkey.net/" target="_blank" rel="noopener noreferrer">Tampermonkey</a>
+                <a href="https://violentmonkey.github.io/" target="_blank" rel="noopener noreferrer">Violentmonkey</a>
+                <a href="https://scriptcat.org/" target="_blank" rel="noopener noreferrer">ScriptCat / 脚本猫</a>
+              </div>
+            </div>
+          </li>
+          <li class="install-step">
+            <span class="step-number" aria-hidden="true">2</span>
+            <div>
+              <h3>点一个渠道的一键安装</h3>
+              <p>脚本管理器会弹出安装页，确认即可。当前版本 <strong>3.4.10</strong>。</p>
+            </div>
+          </li>
+          <li class="install-step">
+            <span class="step-number" aria-hidden="true">3</span>
+            <div>
+              <h3>刷新站点并开启</h3>
+              <p>打开已适配的论坛，点 Logo 右侧的双栏按钮。再次点击即可恢复原生侧边栏。</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="channels">
+          <article class="channel-card card">
+            <div class="channel-head">
+              <span class="channel-icon channel-github-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.2 18.3 4.5 18.3 4.5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A12 12 0 0 0 12 .3Z"/></svg>
+              </span>
+              <div class="channel-title">
+                <h3>GitHub Releases</h3>
+                <p>随仓库 Release 发布，脚本内置的更新地址也指向这里。</p>
+              </div>
+              <span class="tag tag-recommended">推荐</span>
+            </div>
+            <p class="channel-note">最新正式版 · 单文件用户脚本</p>
+            <a class="btn btn-primary btn-block" href="https://github.com/YsLtr/discourse-sidebar-feed-panel/releases/latest/download/discourse-sidebar-feed-panel.user.js" target="_blank" rel="noopener noreferrer">从 GitHub 一键安装</a>
+            <button class="copy-btn" type="button" data-copy="https://github.com/YsLtr/discourse-sidebar-feed-panel/releases/latest/download/discourse-sidebar-feed-panel.user.js">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>复制安装链接
+            </button>
+          </article>
+
+          <article class="channel-card card">
+            <div class="channel-head">
+              <span class="channel-icon channel-gf-icon" aria-hidden="true">GF</span>
+              <div class="channel-title">
+                <h3>Greasy Fork</h3>
+                <p>适合在 Greasy Fork 中查看与更新；同步由维护者手动完成。</p>
+              </div>
+              <span class="tag">社区</span>
+            </div>
+            <p class="channel-note">当前版本 3.4.10 · 更新来源取决于管理器</p>
+            <a class="btn btn-primary btn-block" href="https://update.greasyfork.org/scripts/579280/Discourse%20Sidebar%20Feed%20Panel.user.js" target="_blank" rel="noopener noreferrer">从 Greasy Fork 一键安装</a>
+            <button class="copy-btn" type="button" data-copy="https://update.greasyfork.org/scripts/579280/Discourse%20Sidebar%20Feed%20Panel.user.js">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>复制安装链接
+            </button>
+          </article>
+
+          <article class="channel-card card">
+            <div class="channel-head">
+              <span class="channel-icon channel-sc-icon" aria-hidden="true">SC</span>
+              <div class="channel-title">
+                <h3>脚本猫</h3>
+                <p>ScriptCat 渠道；与 GitHub 同版本，安装后可继续在脚本猫中更新。</p>
+              </div>
+              <span class="tag">脚本猫</span>
+            </div>
+            <p class="channel-note">当前版本 3.4.10 · 直装地址</p>
+            <a class="btn btn-primary btn-block" href="https://scriptcat.org/scripts/code/6360/Discourse%20Sidebar%20Feed%20Panel.user.js" target="_blank" rel="noopener noreferrer">从脚本猫一键安装</a>
+            <button class="copy-btn" type="button" data-copy="https://scriptcat.org/scripts/code/6360/Discourse%20Sidebar%20Feed%20Panel.user.js">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>复制安装链接
+            </button>
+          </article>
+        </div>
+
+        <p class="install-note">如果浏览器只显示源码或纯文本，通常是没有安装或没有启用用户脚本管理器，不是脚本损坏。安装后如果界面没有变化，先确认当前网址命中了内置站点，或刷新页面等待 Discourse 加载完成。</p>
+
+        <details class="more-panel">
+          <summary>在其他 Discourse 论坛使用</summary>
+          <div class="more-body">
+            <p>脚本只内置了四个站点，不会在任意网站自动运行。在用户脚本管理器里为本脚本添加一条匹配规则，例如：</p>
+            <div class="code-block">
+              <pre><code>https://forum.example.com/*</code></pre>
+              <button class="copy-btn copy-btn-inline" type="button" data-copy="https://forum.example.com/*" aria-label="复制匹配规则示例">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>复制
+              </button>
+            </div>
+            <p class="small">Tampermonkey：管理面板 → 本脚本 → 设置 → 用户匹配；Violentmonkey：设置 → 自定义匹配规则；ScriptCat：设置 → 匹配规则。保存后刷新目标论坛。非 Discourse 网站或没有原生侧边栏的站点不在支持范围内。</p>
+          </div>
+        </details>
+      </section>
+
+      <section id="features" class="section" aria-labelledby="features-title">
+        <header class="section-head">
+          <p class="section-kicker">03 / 功能</p>
+          <h2 id="features-title">一个面板，接管侧边栏里的日常浏览</h2>
+          <p class="section-lede">从打开列表到稍后再读，功能围绕一个目标：不打断阅读，也不让你重复找位置。每张卡片都附上对应的实现。</p>
+        </header>
+
+        <div class="feature-grid">
+          <article class="feature-card card">
+            <span class="feature-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></span>
+            <h3>原生侧边栏接管</h3>
+            <p>只替换 Discourse 自带的侧边栏，不创建独立面板；没有原生侧边栏的窄屏或移动端不会被硬挂。拖动边缘可调宽度，设置按站点保存。</p>
+            <p class="feature-impl"><span>实现</span> <code>host.mount()</code> 挂到 <code>#d-sidebar</code>；<code>--d-sidebar-width</code> 同时写入 <code>html</code>、<code>body</code> 与 <code>#main-outlet-wrapper</code>；宽度范围 272–500px，<code>Lifetime</code> 统一清理监听器和 rAF。</p>
+          </article>
+
+          <article class="feature-card card">
+            <span class="feature-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="18" cy="18" r="2"/></svg></span>
+            <h3>排序、分类与过滤</h3>
+            <p>最新活动、最新发布、最多浏览、最多回复、最多点赞、楼主点赞；周期支持全部、每日、每周、每月、每季、每年。分类标签来自站点导航分类，父分类默认包含子分类。</p>
+            <p class="feature-impl"><span>实现</span> <code>buildFeedUrl()</code> 按排序与周期选择 <code>/latest.json</code>、<code>/top.json</code> 或分类 <code>/l/...</code> 路径；站点能力不足的选项不显示。全部 / 未读 / 已读只改变本地投影，不重置已加载页深。</p>
+          </article>
+
+          <article class="feature-card card">
+            <span class="feature-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></span>
+            <h3>新活动与刷新</h3>
+            <p>停留在列表顶部时刷新按钮执行刷新；滚离顶部后变成回到顶部。新活动先累计成计数，点击时先回顶再应用；自动静默刷新只在顶部插入新话题，滚离顶部后暂停并累积候选。</p>
+            <p class="feature-impl"><span>实现</span> Head Action 状态机 + message-bus <code>/latest</code>、<code>/new</code> 候选；<code>PageActivity</code> 在页面隐藏或 10 分钟无操作时把关；0 秒静默刷新用 microtask 合并同一轮消息，只发一次批量请求。</p>
+          </article>
+
+          <article class="feature-card card">
+            <span class="feature-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg></span>
+            <h3>阅读位置不跳</h3>
+            <p>刷新时用话题身份锚定阅读位置，而不是保存一个 <code>scrollTop</code>。新话题从上方插入时，你正在看的那条会留在相近位置；保留窗口随加载页数增长，刷新后按页大小裁剪。</p>
+            <p class="feature-impl"><span>实现</span> <code>ResidentTopics</code> 维护 Resident Topic Window、Loaded Feed Depth 与 Scroll Anchor；Protected Prefix 从列表头部保护到最远的视口话题；Refresh Trim 在合并之后、渲染之前执行。</p>
+          </article>
+
+          <article class="feature-card card">
+            <span class="feature-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4z"/></svg></span>
+            <h3>稍后再读</h3>
+            <p>把任意本站链接、话题或用户资料拖进侧边栏底部即可保存；拖出删除、拖到其他条目上重排。多标签页通过 storage 事件同步，打开后不会自动移除。</p>
+            <p class="feature-impl"><span>实现</span> 数据在 <code>localStorage</code> 的 <code>sfp_read_later_v1</code>（新→旧，上限 200）与高度键；<code>.sfp-rl-scroll</code> 用 <code>column-reverse</code> 贴底向上生长；成功预览与话题快照做页内缓存，重复拖入只移到最新。</p>
+          </article>
+
+          <article class="feature-card card">
+            <span class="feature-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M8 15h4"/></svg></span>
+            <h3>预览卡片的三级回落</h3>
+            <p>话题优先复用主列表快照，缺了按 id 补 TopicView，最后才用带分类参数的 Onebox 生成预览；普通链接走 Onebox，拿不到卡片则读取同源页的 OG 字段。</p>
+            <p class="feature-impl"><span>实现</span> <code>/latest.json?topic_ids=</code> → <code>/t/&lt;id&gt;.json</code> → <code>/onebox?...&amp;category_id=&amp;topic_id=</code>；<code>200</code> 必须包含 <code>aside</code> / <code>.onebox</code> 才算成功；<code>refresh=true</code> 避开旧缓存，队列间隔 150ms、429 等 2s；只保存字段，不存 HTML。</p>
+          </article>
+
+          <article class="feature-card card">
+            <span class="feature-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3 2.5 20h19z"/><path d="M12 9v5M12 17h.01"/></svg></span>
+            <h3>异常话题有迹可查</h3>
+            <p>话题从服务器列表消失时保留原位并标记「话题异常」，不会被误当作已读；点击标记可看异常产生前缓存的内容，恢复后自动清除标记。</p>
+            <p class="feature-impl"><span>实现</span> <code>markUnavailable()</code> 的 <code>onMark</code> 在三条标记路径即时写入缓存；成功 TopicView 保留前 20 楼 <code>cooked</code>；<code>TopicContentCache</code> 页内 LRU 200；点击只读缓存、不重新请求；弹窗用 <code>sanitizeCooked()</code> 再清理脚本、事件属性与 <code>javascript:</code>。</p>
+          </article>
+
+          <article class="feature-card card">
+            <span class="feature-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.6 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.6-3.8-9S9.5 5.5 12 3Z"/></svg></span>
+            <h3>按站点、按语言、按需请求</h3>
+            <p>按站点 origin 保存宽度、排序、周期、分类、筛选与刷新偏好；跟随页面语言显示中文或英文，页面语言变化时原地重建。Onebox HTML 不落存储，链接只接受同源，所有文本用 <code>textContent</code> 渲染。</p>
+            <p class="feature-impl"><span>实现</span> GM 存储按 origin 隔离（<code>sfp_site:&lt;encoded-origin&gt;:&lt;key&gt;</code>）；旧 LinuxDO 全局键自动迁移一次；<code>observePageLocale()</code> 监听 <code>lang</code>；<code>/site.json</code> 与 <code>/categories_and_latest.json</code> 懒加载，分类和标签样式按语言版本缓存。</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="tech" class="section" aria-labelledby="tech-title">
+        <header class="section-head">
+          <p class="section-kicker">04 / 技术内幕</p>
+          <h2 id="tech-title">为什么它能在真实站点上稳定工作</h2>
+          <p class="section-lede">这一部分写给想读实现的人：从模块边界、刷新流程，到消息总线、Onebox 与主线程成本。实现细节以仓库当前版本 3.4.10 为准。</p>
+        </header>
+
+        <div class="tech-intro">
+          <p>源码在 <a href="https://github.com/YsLtr/discourse-sidebar-feed-panel/tree/main/src" target="_blank" rel="noopener noreferrer">src/</a>，用 TypeScript 与 Vite 构建，产物是一个 <code>.user.js</code> 文件。核心约束只有一条：普通逻辑不直接碰 DOM，DOM 层不负责网络与状态判定。</p>
+        </div>
+
+        <div class="arch-grid" role="group" aria-label="模块边界：Platform、Feed 核心、UI、Site 数据">
+          <article class="arch-card card">
+            <span class="arch-layer">Platform</span>
+            <h3>站点适配层</h3>
+            <p>GM API、Discourse 运行时对象、路由监听、生命周期与中止请求。</p>
+            <p class="arch-code"><code>platform/discourse.ts</code> <code>platform/gm.ts</code> <code>platform/lifetime.ts</code></p>
+          </article>
+          <article class="arch-card card">
+            <span class="arch-layer">Feed</span>
+            <h3>信息流核心</h3>
+            <p>查询构造、请求、保留窗口、incoming、刷新门控、阅读状态、稍后再读与异常内容。</p>
+            <p class="arch-code"><code>feed/controller.ts</code> <code>feed/resident.ts</code> <code>feed/read-state.ts</code></p>
+          </article>
+          <article class="arch-card card">
+            <span class="arch-layer">UI</span>
+            <h3>DOM 与交互</h3>
+            <p>侧边栏宿主、菜单、话题列表与条目、稍后再读区、正文弹窗。</p>
+            <p class="arch-code"><code>ui/host.ts</code> <code>ui/topic-list.ts</code> <code>ui/read-later.ts</code></p>
+          </article>
+          <article class="arch-card card">
+            <span class="arch-layer">Site</span>
+            <h3>站点数据与外观</h3>
+            <p>导航分类、站点能力、分类颜色与图标、标签样式，按语言版本缓存。</p>
+            <p class="arch-code"><code>site/site-data.ts</code> <code>site/appearance.ts</code> <code>site/locale-cache.ts</code></p>
+          </article>
+        </div>
+
+        <div class="flow" role="group" aria-label="一次刷新的数据流">
+          <div class="flow-step">
+            <span class="flow-num">01</span>
+            <h3>触发</h3>
+            <p>手动刷新、自动定时器、静默刷新、message-bus 候选或生命周期事件。</p>
+          </div>
+          <div class="flow-step">
+            <span class="flow-num">02</span>
+            <h3>请求</h3>
+            <p><code>buildFeedUrl()</code> 决定端点与参数；请求统一接入调用方的 <code>AbortSignal</code>，切换视图时旧请求中止。</p>
+          </div>
+          <div class="flow-step">
+            <span class="flow-num">03</span>
+            <h3>合并</h3>
+            <p><code>ResidentTopics</code> 合并、按页深裁剪、检测消失话题，并用话题身份保持阅读锚点。</p>
+          </div>
+          <div class="flow-step">
+            <span class="flow-num">04</span>
+            <h3>渲染</h3>
+            <p>只重绘当前过滤后的投影；同步稍后再读；控件状态与滚动行为由 rAF 调度。</p>
+          </div>
+        </div>
+
+        <section class="tech-block" aria-labelledby="problems-title">
+          <h3 class="tech-subtitle" id="problems-title">问题与修正：从真站反馈里长出来的细节</h3>
+          <p class="tech-lede">下面这些事情，大多不是「加功能」，而是修掉一个会让用户困惑的小行为。版本号对应仓库中的修正点。</p>
+
+          <div class="problem-grid">
+            <article class="problem-card card">
+              <div class="problem-head"><h3>发布者区域不是链接</h3><span class="version-tag">3.4.8</span></div>
+              <dl class="problem-dl">
+                <div><dt>症状</dt><dd>从昵称或头像拖出去，得到的是话题地址而不是资料页；右键和状态栏给出的地址也不对。</dd></div>
+                <div><dt>根因</dt><dd>条目根节点是 <code>&lt;a&gt;</code>，HTML 不允许 <code>&lt;a&gt;</code> 套 <code>&lt;a&gt;</code>，发布者入口只能做成 <code>&lt;span&gt;</code> 再用 JS 模拟跳转。</dd></div>
+                <div><dt>修改</dt><dd>根节点改为 <code>&lt;div&gt;</code>，标题和三个发布者入口改成真实 <code>&lt;a href&gt;</code>；点击仍由 <code>handlePointerNavigation</code> 接管以保留 SPA 跳转。从卡片空白处起拖才退回标题链接。</dd></div>
+              </dl>
+            </article>
+
+            <article class="problem-card card">
+              <div class="problem-head"><h3>稍后再读里拿不到快照的话题</h3><span class="version-tag">3.4.3–3.4.5</span></div>
+              <dl class="problem-dl">
+                <div><dt>症状</dt><dd>静音分类、未列出或私密话题拖入后没有内容；有时反复重拖还会重复请求。</dd></div>
+                <div><dt>根因</dt><dd><code>/latest.json?topic_ids=</code> 会再剔除一次静音分类；<code>/onebox</code> 匿名又拿不到预览；成功过的快照没有页内复用。</dd></div>
+                <div><dt>修改</dt><dd>三级回落：批量 <code>/latest.json?topic_ids=</code> → 单个 <code>/t/&lt;id&gt;.json</code> → 带 <code>category_id</code>、<code>topic_id</code> 的 <code>/onebox</code>。只有 <code>/t/&lt;id&gt;.json</code> 明确 403/404 才标记异常；网络失败保持原样。成功快照与预览进页内缓存。</dd></div>
+              </dl>
+            </article>
+
+            <article class="problem-card card">
+              <div class="problem-head"><h3><code>/onebox</code> 返回 200，但其实是空预览</h3><span class="version-tag">3.4.x</span></div>
+              <dl class="problem-dl">
+                <div><dt>症状</dt><dd>预览卡片只有标题，或者用户资料始终出不来；有的链接无论重试多少次都没有变化。</dd></div>
+                <div><dt>根因</dt><dd>Discourse 本地 Onebox 找不到内容时返回 200 的纯 <code>&lt;a&gt;</code> 兜底；服务端按 URL 缓存，旧兜底会被反复读；匿名请求直接失败。</dd></div>
+                <div><dt>修改</dt><dd>响应必须包含 <code>aside</code> 或 <code>.onebox</code> 才算成功；请求带 <code>refresh=true</code>、<code>X-Requested-With</code> 与 <code>credentials: "include"</code>；同一用户串行 150ms，429 等 2s 重试；403 后本页停止预览请求；先探测登录态，失败才回退到同源 OG。</dd></div>
+              </dl>
+            </article>
+
+            <article class="problem-card card">
+              <div class="problem-head"><h3>拖动分隔线，内容跟着跑</h3><span class="version-tag">3.4.x</span></div>
+              <dl class="problem-dl">
+                <div><dt>症状</dt><dd>调整稍后再读高度时，条目整体位移或突然跳到列表底部；滚动到顶部再拖分隔线也会跳。</dd></div>
+                <div><dt>根因</dt><dd>「贴底」靠 <code>margin-top: auto</code>，在放得下与放不下之间会切换对齐方式；多个 <code>scrollTop</code> / <code>pinToBottom()</code> 补丁互相影响。</dd></div>
+                <div><dt>修改</dt><dd><code>.sfp-rl-scroll</code> 使用 <code>flex-direction: column-reverse</code>：主轴原点在底部，<code>scrollTop = 0</code> 就是贴底，改高度只增加上方可见空间。删除所有手动贴底与强制滚动补丁，DOM 按存储的新→旧顺序追加。</dd></div>
+              </dl>
+            </article>
+
+            <article class="problem-card card">
+              <div class="problem-head"><h3>异常话题：最需要内容的时候，恰恰拿不到</h3><span class="version-tag">3.4.9</span></div>
+              <dl class="problem-dl">
+                <div><dt>症状</dt><dd>话题被隐藏、取消公开或删除后，点「话题异常」只得到提示，没有正文；再请求接口已经 403/404。</dd></div>
+                <div><dt>根因</dt><dd>标记异常时没有保存正文；等用户点击时，能取到内容的时机已经过去。</dd></div>
+                <div><dt>修改</dt><dd><code>markUnavailable()</code> 增加 <code>onMark</code>，在三条标记路径上即时写入内容快照；成功的 TopicView 保留前 20 楼 <code>cooked</code>；<code>TopicContentCache</code> 用页内 LRU 200；点击只读缓存、不再请求，弹窗用 <code>sanitizeCooked()</code> 再清理。</dd></div>
+              </dl>
+            </article>
+
+            <article class="problem-card card">
+              <div class="problem-head"><h3>刷新把阅读位置顶走</h3><span class="version-tag">3.x</span></div>
+              <dl class="problem-dl">
+                <div><dt>症状</dt><dd>看着列表时自动刷新，条目上下跳动；离开顶部后新话题还会不断插到上方。</dd></div>
+                <div><dt>根因</dt><dd>只保存像素偏移无法跨插入保持阅读对象；全量刷新和 incoming 插入没有区分「在顶部」与「离开顶部」。</dd></div>
+                <div><dt>修改</dt><dd>用话题身份建立 Scroll Anchor；离开顶部后停止自动刷新并只累积 Incoming Candidate，点击计数才先回顶再应用；Refresh Trim 按 Loaded Feed Depth 裁剪保留窗口，不把视口保护当作内存上限。</dd></div>
+              </dl>
+            </article>
+
+            <article class="problem-card card">
+              <div class="problem-head"><h3>点开话题后，新回复数徽章消失</h3><span class="version-tag">3.4.2</span></div>
+              <dl class="problem-dl">
+                <div><dt>症状</dt><dd>跟踪或关注的话题有 N 条新回复，点开一次后徽章立刻消失；下次刷新又回来。</dd></div>
+                <div><dt>根因</dt><dd>本地已读标记把 <code>unread_posts</code> / <code>new_posts</code> 清零，<code>markRead()</code> 还隐藏 <code>.sfp-unread-count</code>；服务端计数并没有变。</dd></div>
+                <div><dt>修改</dt><dd>本地只推进 <code>last_read_post_number</code>、<code>is_seen</code>、<code>unseen</code>，计数留给刷新覆盖；<code>markRead()</code> 只藏圆点。未读筛选判定的是 <code>_isTopicRead</code>（跳转 URL 是否带楼层号），不受影响。</dd></div>
+              </dl>
+            </article>
+
+            <article class="problem-card card">
+              <div class="problem-head"><h3>静默刷新没有同步稍后再读</h3><span class="version-tag">3.4.1</span></div>
+              <dl class="problem-dl">
+                <div><dt>症状</dt><dd>主列表增量刷新后，稍后再读里的同一条话题标题或新回复数还是旧的，要等下一次手动刷新。</dd></div>
+                <div><dt>根因</dt><dd>增量路径 <code>_applySidebarIncomingTopics()</code> 只合并了主列表，条目快照没有跟着更新。</dd></div>
+                <div><dt>修改</dt><dd>拿到数据后调用 <code>applyReadLaterSnapshot()</code>，用纯函数 <code>mergeTopicSnapshot()</code> 覆盖命中条目的标题、新回复数与首个 poster；<strong>不发请求</strong>。这一轮没取到的话题原样保留，不猜、不补拉。</dd></div>
+              </dl>
+            </article>
+          </div>
+        </section>
+
+        <section id="api" class="tech-block" aria-labelledby="api-title">
+          <h3 class="tech-subtitle" id="api-title">API 调用：只问 Discourse 已经公开的东西</h3>
+          <p class="tech-lede">除 Onebox 使用编辑器同款端点外，没有外部抓取，也没有新增 <code>@connect</code> 权限。所有 GET 都在同源下发出，统一接入调用方的 <code>AbortSignal</code>；信息流与站点接口带 CSRF Token，Onebox 另带 <code>X-Requested-With</code> 与 <code>credentials: "include"</code>。</p>
+
+          <div class="api-list">
+            <article class="api-item">
+              <span class="api-method">GET</span>
+              <div>
+                <code class="api-endpoint">/latest.json?order={order}&amp;page={page}</code>
+                <p>信息流第一页与加载更多；最新活动、最新发布，以及周期为 all 的浏览/回复/点赞排序。</p>
+                <p class="api-trigger">发起：第一页加载、手动刷新、自动刷新、加载更多、incoming 应用。</p>
+              </div>
+            </article>
+            <article class="api-item">
+              <span class="api-method">GET</span>
+              <div>
+                <code class="api-endpoint">/top.json?period={period}&amp;order={order}&amp;page={page}</code>
+                <p>周期不是 all 的浏览/回复/点赞排序。只有站点提供对应 Top 能力时才显示选项。</p>
+              </div>
+            </article>
+            <article class="api-item">
+              <span class="api-method">GET</span>
+              <div>
+                <code class="api-endpoint">/c/{slug-path}/{id}/l/latest.json?order={order}&amp;page={page}&amp;include_subcategories=true</code>
+                <span class="api-endpoint api-endpoint-second">/c/{slug-path}/{id}/l/top.json?period={period}&amp;order={order}&amp;page={page}&amp;include_subcategories=true</span>
+                <p>分类视图。分类路径由父级 slug 链拼出；父分类标签默认包含子分类。</p>
+              </div>
+            </article>
+            <article class="api-item">
+              <span class="api-method">GET</span>
+              <div>
+                <code class="api-endpoint">/latest.json?topic_ids={id,id,...}</code>
+                <p>稍后再读的批量快照补全。先去重、每批最多 50 个、最多 4 批；只返回当前用户可见话题。</p>
+                <p class="api-trigger">限制：静音分类、未列出、私密话题会被这个接口再次剔除，所以还有下一步。</p>
+              </div>
+            </article>
+            <article class="api-item">
+              <span class="api-method">GET</span>
+              <div>
+                <code class="api-endpoint">/t/{id}.json</code>
+                <p>单个话题的 TopicView 回落。压成紧凑快照时只保留标题、分类、统计、标签、阅读进度与首个 poster；成功时保留前 20 楼正文供异常缓存使用。</p>
+                <p class="api-trigger">只有 403/404 才标记异常；网络失败、429 或中止保持原样。</p>
+              </div>
+            </article>
+            <article class="api-item">
+              <span class="api-method">GET</span>
+              <div>
+                <code class="api-endpoint">/onebox?url={absoluteUrl}&amp;refresh=true[&amp;category_id={id}&amp;topic_id={id}]</code>
+                <p>链接预览卡片。普通链接和用户资料走这里；话题在批量与 TopicView 都失败后作为最后一道网。带分类参数时，静音分类的话题也能按当前用户权限取到卡片。</p>
+                <p class="api-trigger">注意：200 不等于成功，必须出现 <code>aside</code> 或 <code>.onebox</code>；同一用户同时只允许一个预览，客户端串行 150ms、429 等 2s。从未取到过分类的话题没有 <code>category_id</code> 可传，这一步会按匿名 guardian 走，可能兜底失败。</p>
+              </div>
+            </article>
+            <article class="api-item">
+              <span class="api-method">GET</span>
+              <div>
+                <code class="api-endpoint">同源目标页 → 截到 &lt;/head&gt;</code>
+                <p>Onebox 拿不到容器时的 OG 回退：取回同源页面后在 <code>&lt;/head&gt;</code> 处截断，只把 head 交给 UI 解析 <code>og:title</code>、<code>og:description</code>、<code>og:image</code>。整页约 795 KB、head 约 53 KB，解析从约 8 ms 降到 1 ms；网络请求本身仍在。</p>
+                <p class="api-trigger">仅同源 GET，带 <code>credentials: "include"</code>；不新增任何跨站权限。</p>
+              </div>
+            </article>
+            <article class="api-item">
+              <span class="api-method">GET</span>
+              <div>
+                <code class="api-endpoint">/site.json</code>
+                <span class="api-endpoint api-endpoint-second">/categories_and_latest.json</span>
+                <p>站点能力、导航分类与标签样式。优先读取页面预载数据，没有才请求；结果按语言版本缓存到 GM 存储。</p>
+              </div>
+            </article>
+            <article class="api-item">
+              <span class="api-method">BUS</span>
+              <div>
+                <code class="api-endpoint">/latest · /new · /delete · /recover · /destroy</code>
+                <p>Discourse message-bus 频道。回调只登记候选话题或标记异常，不在回调里重建列表；候选会在 microtask 中合并后批量请求。</p>
+                <p class="api-trigger">注意：当前实现会尝试从 bus 实例读取频道位置；取不到时以 <code>-1</code> 订阅，线上客户端版本不同则行为需要重新核对。</p>
+              </div>
+            </article>
+          </div>
+
+          <p class="api-footnote">另外，运行时的 <code>window.SFPFeedPanel</code> 提供 <code>clearCaches()</code>、<code>start()</code> 与 <code>dispose()</code>，用于清空分类/标签缓存或重新挂载面板。</p>
+        </section>
+
+        <section id="performance" class="tech-block" aria-labelledby="performance-title">
+          <h3 class="tech-subtitle" id="performance-title">性能调优：少发请求，少动主线程</h3>
+          <p class="tech-lede">面板不能假装自己是页面里唯一的东西。优化重点是：不重复请求、不阻塞输入、不让刷新破坏阅读位置。</p>
+
+          <div class="stat-grid">
+            <article class="stat-card card">
+              <p class="stat-value">0.41%</p>
+              <p class="stat-label">面板自耗时占主线程 trace</p>
+              <p class="stat-note">61.33 秒录制中 248.9ms，1,593 次调用；冻结窗口内 0.1ms。</p>
+            </article>
+            <article class="stat-card card">
+              <p class="stat-value">0</p>
+              <p class="stat-label">话题滚动区的非 passive 输入监听</p>
+              <p class="stat-note">滚轮、触摸与滚动串联交给 CSS 和 passive 监听。</p>
+            </article>
+            <article class="stat-card card">
+              <p class="stat-value">3 / 5s</p>
+              <p class="stat-label">每个查询的自动加载上限</p>
+              <p class="stat-note">连续 3 页空过滤结果后停止自动加载，避免连锁翻页。</p>
+            </article>
+            <article class="stat-card card">
+              <p class="stat-value">150ms</p>
+              <p class="stat-label">Onebox 请求的串行间隔</p>
+              <p class="stat-note">429 后等 2 秒重试一次；登录态探测失败后本页不再请求。</p>
+            </article>
+          </div>
+
+          <div class="perf-grid">
+            <article class="perf-card card">
+              <h4>请求合并</h4>
+              <p>同一轮 message-bus 回调里的多个话题 id 先用 microtask 合并，再走一次批量请求；0 秒静默刷新不会按每条消息发一次。稍后再读的话题如果在主列表已有，直接复制常驻快照。</p>
+            </article>
+            <article class="perf-card card">
+              <h4>可中止与超时</h4>
+              <p>视图切换、面板关闭或生命周期结束时，<code>AbortController</code> 中止在途请求；稍后再读同步另有 8 秒超时。过期响应不会写回新视图。</p>
+            </article>
+            <article class="perf-card card">
+              <h4>渲染与内存上限</h4>
+              <p>只渲染当前过滤后的投影，保留窗口按页大小与已加载页深裁剪；稍后再读上限 200 条，异常正文 LRU 200 条；成功预览与话题快照只活在本次页面内。</p>
+            </article>
+            <article class="perf-card card">
+              <h4>输入路径</h4>
+              <p>常态下话题滚动区只保留 passive 的 <code>scroll</code> 监听；<code>overscroll-behavior-y: contain</code> 与 <code>touch-action: pan-y pinch-zoom</code> 由浏览器承担边界与触摸行为。平滑回顶期间临时添加的 wheel、pointerdown、touchstart、keydown 监听只用于中断动画，同样不调用 <code>preventDefault()</code>。</p>
+            </article>
+          </div>
+
+          <aside class="callout callout-warning">
+            <strong>证据边界：</strong>上面的 0.41% 来自一次 61.33 秒的真实主线程 trace；同一次录制中的秒级长任务主要来自站点 message-bus 回调与扩展，不是面板的代码路径。面板自己的请求与渲染成本很小，不等于站点本身的同步渲染不慢，也不能用「改面板刷新逻辑」冒充对站点卡顿的修复。
+          </aside>
+        </section>
+
+        <section id="boundaries" class="tech-block" aria-labelledby="boundaries-title">
+          <h3 class="tech-subtitle" id="boundaries-title">边界与未决：哪些是已经证实的</h3>
+          <p class="tech-lede">把不确定的事写清楚，比把功能说得像一个魔法更可信。</p>
+
+          <div class="evidence">
+            <article class="evidence-card card">
+              <h4><svg class="icon evidence-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>已核对</h4>
+              <ul>
+                <li>4 个内置站点均已在真实页面截取原生与信息流对比图；Linux DO 为登录态实拍。</li>
+                <li>滚动隔离夹具验证 12 项边界、串联、加载与主线程阻塞中断行为。</li>
+                <li>Linux DO 实测：带 <code>category_id</code> / <code>topic_id</code> 的 Onebox 能为静音分类话题生成卡片；不带参数则是纯 <code>&lt;a&gt;</code> 兜底。</li>
+                <li>消息总线、滚动与输入路径的成本有浏览器内核级 trace 记录；面板自耗时 248.9ms / 61.33s。</li>
+              </ul>
+            </article>
+            <article class="evidence-card card">
+              <h4><svg class="icon evidence-icon evidence-icon-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9v5M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg>仍待核对</h4>
+              <ul>
+                <li>线上实际打包的 <code>message-bus-client</code> 版本；4.6.0 里读取频道位置的候选属性都不存在，当前会回落为 <code>-1</code>，可能覆盖站点自身位置。</li>
+                <li>Onebox 的登录判定、失败缓存与 429 排队在更多站点、真实账号上的表现；目前重点只核过 Linux DO。</li>
+                <li>触屏设备上的拖拽：HTML5 拖放在触摸浏览器不可用；添加、删除与排序都只有拖动这一条入口，没有键盘等价操作。</li>
+                <li>分隔线只有 3px 高，鼠标命中区偏窄；这是「不遮挡两侧内容」的直接代价。</li>
+              </ul>
+            </article>
+          </div>
+
+          <details class="more-panel version-log">
+            <summary>最近版本改了什么（3.4.0–3.4.10）</summary>
+            <div class="more-body">
+              <ol class="version-list">
+                <li><strong>3.4.10</strong><span>移除已改版的 NodeLoc 内置匹配，保留四个当前可用站点。</span></li>
+                <li><strong>3.4.9</strong><span>异常话题在标记时即时缓存正文，点击查看只读缓存；弹窗正文做二次清理。</span></li>
+                <li><strong>3.4.8</strong><span>条目根节点改为 <code>&lt;div&gt;</code>，标题与发布者入口全部变成真实链接。</span></li>
+                <li><strong>3.4.5</strong><span>按 id 补取 TopicView；带分类参数的 Onebox 成为最后一道兜底。</span></li>
+                <li><strong>3.4.2</strong><span>点开话题不再本地清零新回复数；计数以服务端刷新为准。</span></li>
+                <li><strong>3.4.0</strong><span>跟踪/关注话题显示新回复数徽章（<code>notification_level &gt;= 2</code> 且 <code>unread_posts &gt; 0</code>）。</span></li>
+              </ol>
+            </div>
+          </details>
+        </section>
+      </section>
+
+      <section class="closing" aria-labelledby="closing-title">
+        <div class="closing-copy">
+          <p class="section-kicker">05 / 开始使用</p>
+          <h2 id="closing-title">换掉侧边栏，不换你的阅读习惯</h2>
+          <p>装一个管理器，点一次安装，回到 Discourse 论坛刷新。按钮在 Logo 右边，随时可以切回原生侧边栏。</p>
+        </div>
+        <div class="closing-actions">
+          <a class="btn btn-primary btn-lg" href="#install">一键安装脚本</a>
+          <a class="btn btn-ghost btn-lg" href="https://github.com/YsLtr/discourse-sidebar-feed-panel" target="_blank" rel="noopener noreferrer">查看 GitHub 仓库</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="shot-dialog" class="shot-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-head">
+      <div>
+        <p class="dialog-kicker">真实站点对比</p>
+        <h2 id="dialog-title" aria-live="polite">LINUX DO</h2>
+      </div>
+      <button class="dialog-close" type="button" aria-label="关闭大图" data-dialog-close>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="dialog-pair">
+      <figure>
+        <figcaption><span class="pill pill-native">原生侧边栏</span></figcaption>
+        <img id="dialog-native" src="assets/screenshots/linuxdo-native.webp" width="1440" height="900" alt="LINUX DO 原生侧边栏大图">
+      </figure>
+      <figure>
+        <figcaption><span class="pill pill-feed">信息流面板</span></figcaption>
+        <img id="dialog-feed" src="assets/screenshots/linuxdo-feed.webp" width="1440" height="900" alt="LINUX DO 信息流面板大图">
+      </figure>
+    </div>
+    <div class="dialog-foot">
+      <button class="btn btn-ghost btn-sm" type="button" id="dialog-prev">← 上一个站点</button>
+      <span id="dialog-count" class="dialog-count">1 / 4</span>
+      <button class="btn btn-ghost btn-sm" type="button" id="dialog-next">下一个站点 →</button>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none"><rect x="3" y="3" width="7" height="18" rx="1.5" fill="currentColor" opacity=".55"/><rect x="13" y="3" width="8" height="18" rx="1.5" fill="currentColor"/></svg>
+        </span>
+        <div>
+          <p class="footer-name">Discourse Sidebar Feed Panel</p>
+          <p class="footer-meta">v3.4.10 · MIT · 纯前端用户脚本</p>
+        </div>
+      </div>
+      <nav class="footer-nav" aria-label="页脚导航">
+        <a href="https://github.com/YsLtr/discourse-sidebar-feed-panel" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/YsLtr/discourse-sidebar-feed-panel/issues" target="_blank" rel="noopener noreferrer">问题反馈</a>
+        <a href="https://github.com/YsLtr/discourse-sidebar-feed-panel#readme" target="_blank" rel="noopener noreferrer">README</a>
+      </nav>
+    </div>
+    <p class="footer-note">展示页截图拍摄于 2026-12-22；真实站点内容与主题可能变化。Discourse 是 Discourse.org 的商标；本项目与 Discourse 官方无关。</p>
+  </footer>
+</body>
+</html>
