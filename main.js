@@ -11,10 +11,10 @@
       native: "assets/screenshots/linuxdo-native.webp",
       feed: "assets/screenshots/linuxdo-feed.webp",
       nativeAlt:
-        "LINUX DO 主题页，Discourse 自带的原生侧边栏，显示导航、分类与话题列表。",
+        "LINUX DO 开发调优分类页的截图。页面左侧显示 Discourse 原生侧边栏。",
       feedAlt:
-        "LINUX DO 主题页，左侧侧边栏显示可排序、可筛选和可拖拽宽度的信息流面板。",
-      note: "LINUX DO：原生话题导航换成按最新活动排序的信息流，当前话题的阅读位置保持不变。",
+        "LINUX DO 开发调优分类页的截图。页面左侧显示信息流面板，面板中包含排序、分类标签和话题列表。",
+      note: "LINUX DO 的截图来自「开发调优」分类页。左侧原生侧边栏显示站点导航与分类，右侧信息流面板显示排序、分类标签和话题列表。",
     },
     {
       id: "meta",
@@ -24,10 +24,10 @@
       native: "assets/screenshots/meta-native.webp",
       feed: "assets/screenshots/meta-feed.webp",
       nativeAlt:
-        "Discourse Meta 最新话题页，Discourse 自带的左侧导航和分类侧边栏。",
+        "Discourse Meta 最新话题页的截图。页面左侧显示 Discourse 原生侧边栏。",
       feedAlt:
-        "Discourse Meta 最新话题页，左侧显示按最新活动排序的信息流面板。",
-      note: "Discourse Meta：左侧导航换成可排序、可筛选的话题信息流；右侧主列表与帖子内容保持原位。",
+        "Discourse Meta 最新话题页的截图。页面左侧显示信息流面板，面板中包含排序、分类标签和话题列表。",
+      note: "Discourse Meta 的截图来自最新话题页。原生侧边栏提供站点导航，信息流面板显示可排序的话题列表。",
     },
     {
       id: "openai",
@@ -37,10 +37,10 @@
       native: "assets/screenshots/openai-native.webp",
       feed: "assets/screenshots/openai-feed.webp",
       nativeAlt:
-        "OpenAI Developer Community 首页，左侧为 Discourse 原生分类与标签导航。",
+        "OpenAI Developer Community 首页的截图。页面左侧显示 Discourse 原生分类与标签导航。",
       feedAlt:
-        "OpenAI Developer Community 首页，左侧为信息流面板，显示排序、分类标签和话题列表。",
-      note: "OpenAI Community：从分类导航切到新活动与分类筛选；长列表在侧边栏里继续加载。",
+        "OpenAI Developer Community 首页的截图。页面左侧显示信息流面板，面板中包含排序、分类标签和话题列表。",
+      note: "OpenAI Developer Community 的截图来自站点首页。信息流面板提供排序、分类标签与话题列表，主内容区保持原页面内容。",
     },
     {
       id: "chrultrabook",
@@ -50,10 +50,10 @@
       native: "assets/screenshots/chrultrabook-native.webp",
       feed: "assets/screenshots/chrultrabook-feed.webp",
       nativeAlt:
-        "Chrultrabook Forum 首页，左侧为 Discourse 原生导航。",
+        "Chrultrabook Forum 首页的截图。页面左侧显示 Discourse 原生导航。",
       feedAlt:
-        "Chrultrabook Forum 首页，左侧为信息流面板，显示最新活动话题。",
-      note: "Chrultrabook Forum：小社区也能用，分类标签来自站点自己的导航分类。",
+        "Chrultrabook Forum 首页的截图。页面左侧显示信息流面板，面板中包含最新活动话题。",
+      note: "Chrultrabook Forum 的截图来自站点首页。信息流面板使用站点自己的导航分类，并显示最新活动话题。",
     },
   ];
 
@@ -83,9 +83,9 @@
     const site = sites[current];
     dialogTitle.textContent = site.name;
     dialogNative.src = site.native;
-    dialogNative.alt = site.nativeAlt + "（大图）";
+    dialogNative.alt = site.nativeAlt;
     dialogFeed.src = site.feed;
-    dialogFeed.alt = site.feedAlt + "（大图）";
+    dialogFeed.alt = site.feedAlt;
     dialogCount.textContent = `${current + 1} / ${sites.length}`;
   }
 

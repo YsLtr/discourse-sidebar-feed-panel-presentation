@@ -2,8 +2,8 @@
   "url": "http://127.0.0.1:4173",
   "checks": {
     "initial": {
-      "title": "Discourse Sidebar Feed Panel — 把侧边栏变成信息流",
-      "h1": "Discourse 侧边栏，变成真正能刷的信息流",
+      "title": "Discourse Sidebar Feed Panel 功能展示",
+      "h1": "Discourse 侧边栏信息流面板",
       "activeSite": "linuxdo",
       "native": "assets/screenshots/linuxdo-native.webp",
       "feed": "assets/screenshots/linuxdo-feed.webp",
@@ -14,7 +14,7 @@
         "tech",
         "api",
         "performance",
-        "boundaries"
+        "versions"
       ],
       "heroImageLoaded": true
     },
@@ -70,7 +70,7 @@
       "innerWidth": 1440,
       "overflow": false
     },
-    "scrollHeight": 8557,
+    "scrollHeight": 8705,
     "tocSpy": "#performance",
     "tabs": {
       "active": "meta",
@@ -110,12 +110,12 @@
         "height": 44
       },
       "primaryHeroButton": {
-        "width": 179.5,
+        "width": 164.5,
         "height": 48
       },
       "pairColumns": "321px",
       "dialogPairColumns": "minmax(0px, 1fr)",
-      "scrollHeight": 15528
+      "scrollHeight": 15964
     },
     "mobileMenu": true,
     "mobileMenuClosed": true,
@@ -156,7 +156,7 @@
             "target": [
               ".hero-badge"
             ],
-            "html": "<span class=\"hero-badge\">侧边栏 · 信息流面板</span>"
+            "html": "<span class=\"hero-badge\">信息流面板</span>"
           },
           {
             "target": [
