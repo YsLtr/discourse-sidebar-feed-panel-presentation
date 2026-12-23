@@ -11,10 +11,10 @@
       native: "assets/screenshots/linuxdo-native.webp",
       feed: "assets/screenshots/linuxdo-feed.webp",
       nativeAlt:
-        "LINUX DO 开发调优分类页的截图。页面左侧显示 Discourse 原生侧边栏。",
+        "LINUX DO 首页的截图。页面左侧显示 Discourse 原生侧边栏。",
       feedAlt:
-        "LINUX DO 开发调优分类页的截图。页面左侧显示信息流面板，面板中包含排序、分类标签和话题列表。",
-      note: "LINUX DO 的截图来自「开发调优」分类页。左侧原生侧边栏显示站点导航与分类，右侧信息流面板显示排序、分类标签和话题列表。",
+        "LINUX DO 首页的截图。页面左侧显示信息流面板，面板中包含排序、分类标签和话题列表。",
+      note: "LINUX DO 的截图来自站点首页。左侧原生侧边栏显示站点导航与分类，右侧信息流面板显示排序、分类标签和话题列表。",
     },
     {
       id: "meta",

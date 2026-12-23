@@ -7,14 +7,14 @@
 
 | 站点 | 页面 | 原生截图 | 信息流截图 | 采集方式 |
 | --- | --- | --- | --- | --- |
-| LINUX DO | 开发调优分类页（`linux.do/c/develop/4`） | `assets/screenshots/linuxdo-native.webp` | `assets/screenshots/linuxdo-feed.webp` | 真实 Chrome 登录态；已启用用户脚本；同一分类页切换开关后截取；截图前通过站点控件关闭了自动回复政策横幅 |
+| LINUX DO | 站点首页（`linux.do/`） | `assets/screenshots/linuxdo-native.webp` | `assets/screenshots/linuxdo-feed.webp` | 真实 Chrome 登录态；已启用用户脚本；同一站点首页切换开关后截取 |
 | Discourse Meta | `/latest`（2026-12-22） | `assets/screenshots/meta-native.webp` | `assets/screenshots/meta-feed.webp` | 无头 Brave 159；注入构建包；深色配色模拟 |
 | OpenAI Developer Community | `/`（2026-12-22） | `assets/screenshots/openai-native.webp` | `assets/screenshots/openai-feed.webp` | 无头 Brave 159；注入构建包；深色配色模拟 |
 | Chrultrabook Forum | `/`（2026-12-22） | `assets/screenshots/chrultrabook-native.webp` | `assets/screenshots/chrultrabook-feed.webp` | 无头 Brave 159；注入构建包；深色配色模拟 |
 
 ## LINUX DO 截图的采集方式
 
-无头浏览器访问 `https://linux.do/` 时会停在站点验证页，无法获取真实侧边栏。这两张截图来自本机已经登录的真实 Chrome，信息流状态由真实安装的用户脚本产生；没有对页面内容做合成或改写。截图对象为「开发调优」分类页，同一页面在切换用户脚本按钮后分别截取原生侧边栏与信息流面板。截图前，通过页面自带的「忽略此横幅」控件关闭了自动回复政策横幅。
+无头浏览器访问 `https://linux.do/` 时会停在站点验证页，无法获取真实侧边栏。这两张截图来自本机已经登录的真实 Chrome，信息流状态由真实安装的用户脚本产生；没有对页面内容做合成或改写。截图对象为站点首页，同一页面在切换用户脚本按钮后分别截取原生侧边栏与信息流面板。
 
 ## 复现其他三个站点
 
@@ -46,7 +46,7 @@ DOM 里的 GM 存储桩位于内存中，不写浏览器的真实脚本管理器
 
 ## 截图里能看到什么
 
-- LINUX DO：截图页面为「开发调优」分类页；原生侧边栏显示站点导航，信息流侧边栏显示开发调优分类、排序、全部/未读/已读与话题条目。
+- LINUX DO：截图页面为站点首页；原生侧边栏显示站点导航，信息流侧边栏显示排序、分类标签、全部/未读/已读与话题条目。
 - Discourse Meta：左侧导航被替换为信息流面板；主列表和右侧栏内容保持不变。
 - OpenAI Developer Community：主内容区保持原页面内容；侧边栏替换为包含排序、分类标签与话题列表的信息流面板。
 - Chrultrabook Forum：信息流面板的分类标签来自站点自己的导航分类。

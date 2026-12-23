@@ -70,7 +70,7 @@
       "innerWidth": 1440,
       "overflow": false
     },
-    "scrollHeight": 8705,
+    "scrollHeight": 8637,
     "tocSpy": "#performance",
     "tabs": {
       "active": "meta",
@@ -115,7 +115,7 @@
       },
       "pairColumns": "321px",
       "dialogPairColumns": "minmax(0px, 1fr)",
-      "scrollHeight": 15964
+      "scrollHeight": 15793
     },
     "mobileMenu": true,
     "mobileMenuClosed": true,

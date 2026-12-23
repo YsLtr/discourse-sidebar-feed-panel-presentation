@@ -54,7 +54,7 @@ npm run dev
 
 截图时间为 2026-12-22 至 2026-12-23，视口 1440 × 900，页面使用深色配色。
 
-- LINUX DO：真实 Chrome 登录态实拍，浏览器里已启用用户脚本；同一「开发调优」分类页的原生侧边栏与信息流面板成对截取。截图前，通过站点自带的「忽略此横幅」控件关闭了自动回复政策横幅。
+- LINUX DO：真实 Chrome 登录态实拍，浏览器里已启用用户脚本；同一站点首页的原生侧边栏与信息流面板成对截取。
 - Discourse Meta、OpenAI Developer Community、Chrultrabook Forum：无头 Brave 159 加载真实站点，注入当前构建包并用本地的 GM 存储桩运行。
 - 截图脚本读取相邻的 `../discourse-sidebar-feed-panel/dist/discourse-sidebar-feed-panel.user.js`，默认不修改原项目。细节和复现方式见 [docs/screenshots.md](docs/screenshots.md)。
 

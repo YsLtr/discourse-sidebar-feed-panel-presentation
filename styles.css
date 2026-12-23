@@ -694,13 +694,6 @@ strong {
   letter-spacing: 0.01em;
 }
 
-.hero-visual figcaption {
-  margin-top: 10px;
-  color: var(--text-3);
-  font-size: 11.5px;
-  text-align: right;
-}
-
 /* Showcase ---------------------------------------------------------------- */
 .site-tabs {
   display: grid;
@@ -882,13 +875,6 @@ strong {
 
 .comparison-foot .btn {
   flex: none;
-}
-
-.provenance {
-  margin: 12px 0 0;
-  color: var(--text-3);
-  font-size: 11.5px;
-  line-height: 1.6;
 }
 
 /* Install ----------------------------------------------------------------- */
@@ -1822,14 +1808,6 @@ strong {
 
 .footer-nav a:hover {
   color: var(--text);
-}
-
-.footer-note {
-  max-width: var(--maxw);
-  margin: 18px auto 0;
-  color: var(--text-3);
-  font-size: 11.5px;
-  line-height: 1.65;
 }
 
 /* Responsive -------------------------------------------------------------- */
