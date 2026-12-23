@@ -2,6 +2,8 @@
 
 为 [`YsLtr/discourse-sidebar-feed-panel`](https://github.com/YsLtr/discourse-sidebar-feed-panel) 制作的独立展示页面。这个仓库只放展示页，不是用户脚本本身。
 
+线上地址：<https://discourse-sidebar-feed-panel-presentation.netlify.app/>（由 Netlify 从 `main` 分支自动部署，配置见 [`netlify.toml`](netlify.toml)）。
+
 - 真实站点截图：LINUX DO、Discourse Meta、OpenAI Developer Community、Chrultrabook Forum，四个站点都同时展示原生侧边栏与安装后的信息流面板。
 - 安装入口：GitHub Releases、Greasy Fork、脚本猫（ScriptCat），三个渠道都有一键安装按钮与复制链接。
 - 完整说明：功能清单、问题与修正、Discourse API 调用、消息总线、Onebox 回退流程、性能数据与数据说明。
